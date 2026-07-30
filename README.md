@@ -1,472 +1,359 @@
 # 🤖 ESP32 Robotic Arm with Motion Memory Playback
 
-> **A Wi-Fi-enabled ESP32 robotic arm that supports real-time manual control and programmable motion playback through the Blynk IoT platform.**
+> **A Wi-Fi-enabled ESP32 robotic arm that supports real-time manual control and programmable motion playback using the Blynk IoT platform.**
 
 ![Platform](https://img.shields.io/badge/Platform-ESP32-blue)
 ![Framework](https://img.shields.io/badge/Framework-Arduino-green)
 ![Blynk](https://img.shields.io/badge/Blynk-IoT-orange)
-![Build](https://img.shields.io/badge/Build-Passing-brightgreen)
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
-# Overview
+## 🚧 Project Status
 
-This project demonstrates a **3-DOF (Degrees of Freedom) robotic arm** controlled wirelessly using an **ESP32** and the **Blynk IoT** platform.
+This project is fully functional and is under continuous improvement.
 
-Unlike a standard remote-controlled robotic arm, this project introduces a **motion memory system** that allows users to record multiple arm positions and replay them later in sequence. This concept is inspired by industrial robotic arms and CNC automation, where repetitive tasks can be executed automatically after a single teaching cycle.
+### Upcoming Updates
 
-The system combines:
-
-- Manual servo control over Wi-Fi
-- Position recording
-- Motion playback
-- Visual memory indicators
-- Simple reset mechanism
-
-The result is a lightweight and low-cost demonstration of teach-and-repeat robotic automation using commodity hardware.
+- 📸 Project Photos
+- 🔌 Wiring Diagram
+- 📱 Blynk Dashboard Screenshot
+- 🎥 Working Demonstration GIF
+- 💾 EEPROM Memory Support
+- ⚡ Adjustable Playback Speed
 
 ---
 
-# Core Philosophy
+# 📖 Overview
 
-The primary goal of this project is to demonstrate how inexpensive hardware can emulate the basic workflow of industrial robotic systems.
+This project demonstrates a **3-DOF robotic arm** controlled wirelessly using an **ESP32** and the **Blynk IoT** mobile application.
 
-Instead of continuously controlling the arm manually, users can:
+Unlike a normal remote-controlled robotic arm, this project introduces a **Teach & Repeat Motion System**, allowing users to record multiple arm positions and replay them automatically.
 
-1. Move the robotic arm.
-2. Save important positions.
-3. Replay the recorded sequence automatically.
-
-This introduces beginners to concepts used in:
+The project demonstrates concepts commonly used in:
 
 - Industrial Robotics
 - CNC Machines
 - Pick-and-Place Systems
-- Manufacturing Automation
-- Robot Programming by Demonstration
+- Automation
+- Motion Programming
 
 ---
 
-# Key Features
+# ✨ Features
 
-- Wi-Fi controlled robotic arm using ESP32
-- Blynk IoT mobile application integration
-- Independent control of three servo motors
-- Record up to **five** robotic arm positions
-- Automatic sequential playback of recorded movements
-- Motion teaching ("Teach Mode")
-- LED indicators showing recorded memory slots
+- Wi-Fi controlled robotic arm
+- ESP32-based controller
+- Blynk IoT mobile application
+- Independent control of 3 servo motors
+- Record up to **5 robotic arm positions**
+- Automatic playback of recorded movements
+- LED indicators for stored memory positions
 - One-touch memory reset
-- Position playback without requiring reprogramming
 - Lightweight Arduino implementation
-- Easy to extend for additional servos or memory slots
+- Easy to customize and extend
 
 ---
 
-# Architecture & System Design
-
-The overall system architecture is shown below.
+# 🏗 System Architecture
 
 ```mermaid
 flowchart LR
 
-A[Smartphone<br/>Blynk App]
+A[Mobile Phone<br/>Blynk App]
 
-A -->|Wi-Fi| B[Blynk Cloud]
+A -->|WiFi| B[Blynk Cloud]
 
-B -->|Authentication| C[ESP32 Controller]
+B --> C[ESP32]
 
 C --> D[Servo 1]
 C --> E[Servo 2]
 C --> F[Servo 3]
 
-C --> G[Memory Manager]
+C --> G[Motion Memory]
 
-G --> H[Position Storage]
+G --> H[Playback Engine]
 
-G --> I[Playback Engine]
-
-I --> D
-I --> E
-I --> F
-
-C --> J[LED Indicators]
-```
-
-## Component Interaction
-
-```
-User Input
-      │
-      ▼
-Blynk Mobile App
-      │
-      ▼
-ESP32 Wi-Fi Controller
-      │
- ┌────┴──────────────┐
- │                   │
- ▼                   ▼
-Servo Control   Memory System
- │                   │
- ▼                   ▼
-Arm Movement    Save Position
-                     │
-                     ▼
-             Playback Controller
-                     │
-                     ▼
-             Execute Stored Motion
+C --> I[LED Indicators]
 ```
 
 ---
 
-# Project Structure
+# 📂 Project Structure
 
-```
-ESP32-Robotic-Arm-Blynk
+```text
+ESP32-Robotic-Arm-Memory-Playback-CNC
 │
 ├── main.ino
 ├── README.md
 ├── LICENSE
-└── images/
-    ├── robotic-arm.jpg
-    ├── wiring.jpg
-    └── demo.gif
+│
+├── images/
+│   ├── robotic-arm.jpg          (Coming Soon)
+│   ├── wiring-diagram.png       (Coming Soon)
+│   ├── blynk-dashboard.png      (Coming Soon)
+│   └── demo.gif                 (Coming Soon)
+│
+└── docs/
+    └── future-updates.md        (Optional)
 ```
 
 ---
 
-# Tech Stack
-
-## Hardware
+# 🛠 Hardware Used
 
 - ESP32 DevKit V1
-- Servo Motors ×3
-- LEDs ×5
-- External 5V Servo Supply
+- 3 × Servo Motors
+- 5 × LEDs
+- Breadboard
+- Jumper Wires
+- External 5V Power Supply
 
-## Programming Language
+---
 
-- C++ (Arduino)
-
-## Framework
-
-- Arduino Framework
-
-## Libraries
-
-| Library | Version |
-|----------|---------|
-| ESP32Servo | Latest |
-| Blynk | Latest |
-| WiFi | ESP32 Core |
-
-## Development Environment
+# 💻 Software Used
 
 - Arduino IDE 2.x
 - ESP32 Board Package
-- Blynk IoT Platform
+- Blynk IoT
+- ESP32Servo Library
 
 ---
 
-# Getting Started
+# 📚 Libraries
+
+- WiFi
+- ESP32Servo
+- Blynk
+
+---
+
+# 🚀 Getting Started
 
 ## Prerequisites
 
-Before uploading the firmware, ensure you have:
+Before uploading the firmware, install:
 
-- ESP32 Development Board
 - Arduino IDE 2.x
-- USB Cable
-- Wi-Fi Connection
-- Blynk IoT Account
-
-Install the following libraries:
-
-- Blynk
-- ESP32Servo
-
-Install the ESP32 Board Manager package inside Arduino IDE.
+- ESP32 Board Package
+- Blynk Library
+- ESP32Servo Library
 
 ---
 
-# Installation
+# ⚙ Installation
 
-## Clone Repository
+Clone this repository
 
 ```bash
 git clone https://github.com/MeSayan1/ESP32-Robotic-Arm-Memory-Playback-CNC.git
 ```
 
-```
-cd ESP32-Robotic-Arm-Blynk
-```
+Go to the project folder
 
----
-
-## Open Project
+```bash
+cd ESP32-Robotic-Arm-Memory-Playback-CNC
+```
 
 Open
 
-```
+```text
 main.ino
 ```
 
-inside Arduino IDE.
+Install the required libraries.
 
----
+Select
 
-## Install Dependencies
-
-```
-Sketch
- └── Include Library
-      └── Manage Libraries
-```
-
-Install
-
-```
-Blynk
-ESP32Servo
-```
-
----
-
-## Select Board
-
-```
+```text
 ESP32 Dev Module
 ```
 
----
-
-## Upload Firmware
-
-Connect ESP32
-
-Click
-
-```
-Upload
-```
+Upload the code.
 
 ---
 
-# Configuration
+# 🔧 Configuration
 
-## Wi-Fi Credentials
+Replace these values before uploading the firmware.
 
-Replace the following values inside the source code.
-
-| Variable | Type | Default | Description |
-|----------|------|----------|-------------|
-| `ssid` | String | `"Galaxy"` | Wi-Fi network name |
-| `pass` | String | `"sayan123"` | Wi-Fi password |
-| `auth` | String | Blynk Token | Blynk Authentication Token |
+| Variable | Description |
+|-----------|-------------|
+| YOUR_WIFI_NAME | Wi-Fi SSID |
+| YOUR_WIFI_PASSWORD | Wi-Fi Password |
+| YOUR_BLYNK_AUTH_TOKEN | Blynk Authentication Token |
 
 ---
 
-## GPIO Configuration
+# 🔌 GPIO Connections
 
-| GPIO | Function |
-|-------|----------|
-| 18 | Servo 1 |
-| 19 | Servo 2 |
-| 21 | Servo 3 |
-| 12 | LED 1 |
-| 13 | LED 2 |
-| 14 | LED 3 |
-| 25 | LED 4 |
-| 26 | LED 5 |
+| ESP32 Pin | Function |
+|------------|----------|
+| GPIO18 | Servo 1 |
+| GPIO19 | Servo 2 |
+| GPIO21 | Servo 3 |
+| GPIO12 | LED 1 |
+| GPIO13 | LED 2 |
+| GPIO14 | LED 3 |
+| GPIO25 | LED 4 |
+| GPIO26 | LED 5 |
 
 ---
 
-## Blynk Virtual Pins
+# 📱 Blynk Virtual Pins
 
-| Virtual Pin | Purpose |
+| Virtual Pin | Function |
 |--------------|----------|
-| V16 | Servo 1 Control |
-| V14 | Servo 2 Control |
-| V15 | Servo 3 Control |
+| V16 | Servo 1 |
+| V14 | Servo 2 |
+| V15 | Servo 3 |
 | V4 | Save Position |
 | V5 | Playback |
 | V6 | Reset Memory |
-| V7 | LED Indicator 1 |
-| V8 | LED Indicator 2 |
-| V9 | LED Indicator 3 |
-| V10 | LED Indicator 4 |
-| V11 | LED Indicator 5 |
+| V7–V11 | LED Indicators |
 
 ---
 
-# Usage
+# ▶️ How It Works
 
-## Manual Arm Control
-
-Move the sliders in the Blynk application to position each servo independently.
-
----
-
-## Save Position
-
-1. Move the robotic arm.
-2. Press **Save**.
-3. The current servo positions are stored.
-4. An LED indicator turns ON.
-
-Repeat until five positions are recorded.
+1. Connect ESP32 to Wi-Fi.
+2. Open the Blynk application.
+3. Move the robotic arm using the sliders.
+4. Press **Save** to store the current servo positions.
+5. Repeat until all required positions are stored.
+6. Press **Play** to automatically execute the saved sequence.
+7. Press **Reset** to clear all stored positions.
 
 ---
 
-## Playback Recorded Motion
+# 📸 Project Images
 
-Press
+🚧 **Images will be added in a future update.**
 
-```
-Play
-```
+Planned additions:
 
-The robotic arm automatically executes each stored position sequentially.
-
----
-
-## Reset Memory
-
-Press
-
-```
-Reset
-```
-
-All recorded positions are erased.
-
-LED indicators are cleared.
+- Robotic Arm
+- Wiring Diagram
+- Blynk Dashboard
+- Motion Playback Demo
+- Internal Circuit
 
 ---
 
-# Example Workflow
+# 🎥 Demonstration
 
-```
-Move Arm
+A complete demonstration video and GIF will be uploaded soon.
 
-↓
+The demonstration will include:
 
-Save Position
-
-↓
-
-Move Again
-
-↓
-
-Save Again
-
-↓
-
-Repeat
-
-↓
-
-Press Play
-
-↓
-
-Robot Executes Entire Sequence
-```
+- Manual Control
+- Motion Recording
+- Motion Playback
+- Reset Operation
+- Complete Working Sequence
 
 ---
 
-# Future Improvements
+# 📝 Future Improvements
 
-Potential enhancements include:
-
-- EEPROM/Flash memory persistence
-- SD card motion storage
+- EEPROM/NVS memory storage
 - Adjustable playback speed
-- Pause and resume playback
-- Inverse kinematics
-- Additional servo support
-- OLED status display
-- Web dashboard
-- OTA firmware updates
-- Motion interpolation for smoother movement
+- Pause/Resume playback
+- Motion interpolation
+- Web Dashboard
+- OTA Firmware Update
+- More Servo Support
+- Robotic Gripper Automation
 
 ---
 
-# Known Limitations
+# ⚠ Known Limitations
 
 - Maximum of five stored positions
-- Motion data is stored only in RAM
-- Recorded positions are lost after power reset
-- Playback uses fixed timing between movements
+- Motion data is stored in RAM
+- Stored positions are lost after power reset
+- Fixed playback delay
 - No emergency stop during playback
 
 ---
 
-# Roadmap
+# 🗺 Roadmap
 
-- [ ] EEPROM memory support
-- [ ] Adjustable playback speed
-- [ ] Motion smoothing
-- [ ] Emergency stop button
-- [ ] Web dashboard
-- [ ] OTA updates
-- [ ] Additional servo support
-- [ ] Gripper automation
-- [ ] Position export/import
+- [ ] EEPROM Support
+- [ ] Variable Playback Speed
+- [ ] Motion Smoothing
+- [ ] Emergency Stop
+- [ ] Web Dashboard
+- [ ] OTA Updates
+- [ ] Additional Servo Support
+- [ ] Gripper Automation
+- [ ] Motion Export/Import
 
 ---
 
-# Contributing
+# 🤝 Contributing
 
 Contributions are welcome.
 
-To contribute:
-
-1. Fork the repository.
-2. Create a feature branch.
+1. Fork the repository
+2. Create a new branch
 
 ```bash
 git checkout -b feature/new-feature
 ```
 
-3. Commit your changes.
+3. Commit your changes
 
 ```bash
 git commit -m "Add new feature"
 ```
 
-4. Push the branch.
+4. Push your branch
 
 ```bash
 git push origin feature/new-feature
 ```
 
-5. Open a Pull Request.
-
-Please ensure that code follows the existing project style and includes appropriate documentation.
+5. Open a Pull Request
 
 ---
 
-# License
+# 📄 License
 
 This project is licensed under the **MIT License**.
 
-See the `LICENSE` file for more information.
+See the **LICENSE** file for details.
 
 ---
 
-# Acknowledgements
+# 🙏 Acknowledgements
 
-- Espressif Systems for the ESP32 platform
-- Blynk IoT for remote device connectivity
+- Espressif Systems
 - Arduino Community
-- ESP32Servo Library maintainers
+- Blynk IoT
+- ESP32Servo Library Contributors
 
 ---
 
-**Developed by Sayan Hazra**
+# 👨‍💻 Author
+
+**Sayan Hazra**
+
+B.Tech in Electronics & Communication Engineering
+
+### Interests
+
+- Embedded Systems
+- Robotics
+- IoT
+- Drone Technology
+- AI for Hardware
+
+**GitHub**
+
+https://github.com/MeSayan1
+
+---
+
+⭐ **If you found this project useful, consider giving it a Star on GitHub!**
